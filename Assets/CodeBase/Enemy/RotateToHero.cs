@@ -1,6 +1,4 @@
-﻿using CodeBase.Infrastructure;
-using CodeBase.Infrastructure.Services;
-using UnityEngine;
+﻿using UnityEngine;
 
 namespace CodeBase.Enemy
 {

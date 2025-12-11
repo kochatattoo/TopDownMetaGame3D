@@ -1,6 +1,6 @@
 ﻿namespace CodeBase.Infrastructure
 {
-    internal class GameLoopState : IState
+    public class GameLoopState : IState
     {
         private GameStateMachine _stateMachine;
 

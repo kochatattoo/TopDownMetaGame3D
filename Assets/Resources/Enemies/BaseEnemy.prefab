@@ -571,7 +571,7 @@ GameObject:
   - component: {fileID: 5770653486863452828}
   - component: {fileID: 4016451528976209347}
   - component: {fileID: 2116020042177136102}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: AttackZone
   m_TagString: Untagged
   m_Icon: {fileID: 0}

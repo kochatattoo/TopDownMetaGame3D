@@ -4,7 +4,6 @@ using CodeBase.Infrastructure;
 using CodeBase.Infrastructure.Services.PersistentProgress;
 using CodeBase.StaticData;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 namespace CodeBase.Logic
 {
@@ -20,7 +19,8 @@ namespace CodeBase.Logic
 
         public string Id { get => _id; set => _id = value; }
 
-        public void Construct(IGameFactory factory) => _factory = factory;
+        public void Construct(IGameFactory factory) => 
+            _factory = factory;
 
         public void LoadProgress(PlayerProgress progress)
         {

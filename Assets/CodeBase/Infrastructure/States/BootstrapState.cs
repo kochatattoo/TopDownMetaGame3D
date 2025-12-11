@@ -98,7 +98,9 @@ namespace CodeBase.Infrastructure
                 _services.Single<IPersistentProgressService>(),
                 _services.Single<IRandomService>(),
                 _services.Single<IWindowService>(),
-                _stateMachine));
+                _stateMachine,
+                _services.Single<IInputService>()
+                ));
         }
 
         private void RegisterStaticData()

@@ -1,6 +1,6 @@
-﻿using CodeBase.Infrastructure;
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.AI;
+
 
 namespace CodeBase.Enemy
 {
@@ -9,7 +9,6 @@ namespace CodeBase.Enemy
         private const float MinimalDistance = 0.8f;
         public NavMeshAgent Agent;
         private Transform _heroTransform;
-        private IGameFactory _gameFactory;
 
         public void Construct(Transform heroTransform) => 
             _heroTransform = heroTransform;

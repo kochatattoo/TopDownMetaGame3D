@@ -1,5 +1,4 @@
-﻿using CodeBase.Logic;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
 
 namespace CodeBase.StaticData

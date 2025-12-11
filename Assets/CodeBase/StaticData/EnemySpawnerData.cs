@@ -1,5 +1,4 @@
-﻿using CodeBase.StaticData;
-using System;
+﻿using System;
 using UnityEngine;
 
 

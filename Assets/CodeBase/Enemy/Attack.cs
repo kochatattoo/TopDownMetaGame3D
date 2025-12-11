@@ -1,8 +1,4 @@
-﻿using CodeBase.Infrastructure;
-using CodeBase.Infrastructure.Services;
-using CodeBase.Logic;
-using System;
-using System.Collections;
+﻿using CodeBase.Logic;
 using System.Linq;
 using UnityEngine;
 

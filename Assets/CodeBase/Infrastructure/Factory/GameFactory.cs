@@ -1,9 +1,11 @@
 ﻿using CodeBase.Enemy;
+using CodeBase.Hero;
 using CodeBase.Infrastructure.Assetmanagement;
 using CodeBase.Infrastructure.Services;
 using CodeBase.Infrastructure.Services.PersistentProgress;
 using CodeBase.Infrastructure.Services.StaticData;
 using CodeBase.Logic;
+using CodeBase.Services.Input;
 using CodeBase.StaticData;
 using CodeBase.UI;
 using CodeBase.UI.Services;
@@ -23,12 +25,13 @@ namespace CodeBase.Infrastructure
         private readonly IPersistentProgressService _progressService;
         private readonly IWindowService _windowService;
         private readonly IGameStateMachine _gameStateMachine;
+        private readonly IInputService _inputService;
 
         private GameObject HeroGameObject { get; set; }
         public List<ISavedProgressReader> ProgressReaders { get; } = new List<ISavedProgressReader>();
         public List<ISavedProgress> ProgressWriters { get; } = new List<ISavedProgress> { };
 
-        public GameFactory(IAssets assets, IStaticDataService staticData, IPersistentProgressService progressService, IRandomService randomService, IWindowService windowService, IGameStateMachine gameStateMachine)
+        public GameFactory(IAssets assets, IStaticDataService staticData, IPersistentProgressService progressService, IRandomService randomService, IWindowService windowService, IGameStateMachine gameStateMachine, IInputService inputService)
         {
             _assets = assets;
             _staticData = staticData;
@@ -36,6 +39,7 @@ namespace CodeBase.Infrastructure
             _progressService = progressService;
             _windowService = windowService;
             _gameStateMachine = gameStateMachine;
+            _inputService = inputService;
         }
 
         public async Task WarmUp()
@@ -47,6 +51,10 @@ namespace CodeBase.Infrastructure
         public async Task<GameObject> CreateHero(Vector3 at)
         {
             HeroGameObject = await InstantiateRegisteredAsync(AssetAddress.HeroParh, at);
+
+            HeroGameObject.GetComponent<HeroMove>()
+               .Construct(_inputService);
+
             return HeroGameObject;
         }
 

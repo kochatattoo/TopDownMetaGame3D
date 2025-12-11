@@ -1,9 +1,9 @@
 using CodeBase.Data;
-using CodeBase.Infrastructure.Services;
 using CodeBase.Infrastructure.Services.PersistentProgress;
 using CodeBase.Services.Input;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+
 
 namespace CodeBase.Hero
 {
@@ -14,9 +14,14 @@ namespace CodeBase.Hero
         private CharacterController _characterController;
         private IInputService _inputService;
 
+
+        public void Construct(IInputService inputService)
+        {
+            _inputService = inputService;
+        }
+
         private void Awake()
         {
-            _inputService = AllServices.Container.Single<IInputService>();
             _characterController = GetComponent<CharacterController>();
         }
   
@@ -24,7 +29,7 @@ namespace CodeBase.Hero
         {
             Vector3 movementVector = Vector3.zero;
 
-            if(_inputService.Axis.sqrMagnitude > Constants.Epsilon)
+            if(_inputService?.Axis.sqrMagnitude > Constants.Epsilon)
             {
                 movementVector = Camera.main.transform.TransformDirection(_inputService.Axis);
                 movementVector.y = 0;

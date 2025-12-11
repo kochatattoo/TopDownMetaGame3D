@@ -17,6 +17,7 @@ namespace CodeBase.Data
             HeroState = new State();
             HeroStats = new Stats();
             KillData = new KillData();
+            PurchaseData = new PurchaseData();
         }
 
         public PlayerProgress()
